@@ -1041,16 +1041,19 @@ void PianoRoll::drawNoteRect( QPainter & p, int x, int y,
 	gradient.setColorAt( 1, lcol );
 	p.setBrush( gradient );
 
+	QColor borderCol( col );
+	borderCol.setAlpha( qMin( 255, noteOpc + 40 ) );
+
 	if ( borders )
 	{
-		p.setPen( col );
+		p.setPen( borderCol );
 	}
 	else
 	{
 		p.setPen( Qt::NoPen );
 	}
 
-	p.drawRect( x, y, noteWidth, noteHeight );
+	p.drawRoundedRect( x, y, noteWidth, noteHeight, 2.0, 2.0 );
 
 	// Draw note key text
 	if (drawNoteName)
@@ -1088,7 +1091,8 @@ void PianoRoll::drawNoteRect( QPainter & p, int x, int y,
 	}
 
 	// draw the note endmark, to hint the user to resize
-	p.setBrush( col );
+	p.setPen( Qt::NoPen );
+	p.setBrush( borderCol );
 	if( width > 2 )
 	{
 		const int endmarkWidth = 3 - borderWidth;
@@ -1754,6 +1758,21 @@ void PianoRoll::mousePressEvent(QMouseEvent * me )
 		m_moveStartY = pos.y();
 	}
 
+	// Middle-click drag pans both horizontally and vertically across the grid
+	if (me->button() == Qt::MiddleButton
+		&& pos.x() > m_whiteKeyWidth
+		&& pos.y() > PR_TOP_MARGIN
+		&& pos.y() <= keyAreaBottom())
+	{
+		m_action = Action::PanCanvas;
+		m_panStartX = pos.x();
+		m_panStartY = pos.y();
+		m_panStartScrollX = m_leftRightScroll->value();
+		m_panStartScrollY = m_topBottomScroll->value();
+		setCursor(Qt::ClosedHandCursor);
+		return;
+	}
+
 	if (me->button() == Qt::LeftButton
 		&& pos.y() > keyAreaBottom() && pos.y() < noteEditTop())
 	{
@@ -1851,16 +1870,12 @@ void PianoRoll::mousePressEvent(QMouseEvent * me )
 					// because live notes should still be quantized at the half.
 					TimePos note_pos( pos_ticks - ( quantization() / 2 ) );
 
-					bool drawingNote = false;
-					if ((me->modifiers() & Qt::ShiftModifier) || (newNoteLen() == -1))
-					{
-						// Draw note instead of placing
-						drawingNote = true;
-					}
+					// Place note snapped to quantization grid and allow immediate
+					// horizontal drag-to-resize before mouse release (FL Studio workflow).
+					const bool useQuantizedLen = (me->modifiers() & Qt::ShiftModifier) || (newNoteLen() == -1);
+					TimePos note_len = useQuantizedLen ? TimePos(0, quantization()) : newNoteLen();
 
-					TimePos note_len = drawingNote ? TimePos(0, quantization()) : newNoteLen();
-
-					m_minResizeLen = 1;
+					m_minResizeLen = quantization();
 
 					Note new_note( note_len, note_pos, key_num );
 					new_note.setSelected( true );
@@ -1868,7 +1883,7 @@ void PianoRoll::mousePressEvent(QMouseEvent * me )
 					new_note.setVolume( m_lastNoteVolume );
 					created_new_note = m_midiClip->addNote( new_note );
 
-					if (drawingNote) { m_drawingNewNote = created_new_note; }
+					m_drawingNewNote = created_new_note;
 
 					const InstrumentFunctionNoteStacking::Chord & chord = InstrumentFunctionNoteStacking::ChordTable::getInstance()
 						.getChordByName( m_chordModel.currentText() );
@@ -1979,8 +1994,8 @@ void PianoRoll::mousePressEvent(QMouseEvent * me )
 					// Otherwise : If note is being drawn resize it ; Else move it
 					m_action = m_drawingNewNote ? Action::ResizeNote : Action::MoveNote;
 
-					// set move-cursor
-					setCursor( Qt::SizeAllCursor );
+					// set appropriate cursor
+					setCursor( m_drawingNewNote ? Qt::SizeHorCursor : Qt::SizeAllCursor );
 
 					// if they're holding shift, copy all selected notes
 					if( ! is_new_note && me->modifiers() & Qt::ShiftModifier )
@@ -2006,15 +2021,16 @@ void PianoRoll::mousePressEvent(QMouseEvent * me )
 
 				Engine::getSong()->setModified();
 			}
-			else if( ( me->buttons() == Qt::RightButton &&
-							m_editMode == EditMode::Draw ) ||
+			else if( me->button() == Qt::RightButton ||
 					m_editMode == EditMode::Erase )
 			{
-				// erase single note
+				// Right-click (or erase mode) immediately deletes note under cursor
 				m_mouseDownRight = true;
+				m_rightClickEraseCheckpointed = false;
 				if (it != notes.rend())
 				{
 					m_midiClip->addJournalCheckPoint();
+					m_rightClickEraseCheckpointed = true;
 					m_midiClip->removeNote( *it );
 					Engine::getSong()->setModified();
 				}
@@ -2443,9 +2459,17 @@ void PianoRoll::mouseReleaseEvent( QMouseEvent * me )
 		applyParameterEditPos(Note::ParameterType::Detuning);
 	}
 
+	if( me->button() & Qt::MiddleButton && m_action == Action::PanCanvas )
+	{
+		m_action = Action::None;
+		setCursor( Qt::ArrowCursor );
+		mustRepaint = true;
+	}
+
 	if( me->button() & Qt::RightButton )
 	{
 		m_mouseDownRight = false;
+		m_rightClickEraseCheckpointed = false;
 		mustRepaint = true;
 	}
 
@@ -2499,6 +2523,30 @@ void PianoRoll::mouseMoveEvent( QMouseEvent * me )
 	}
 
 	const auto pos = position(me);
+
+	if (m_action == Action::PanCanvas && (me->buttons() & Qt::MiddleButton))
+	{
+		const int dx = pos.x() - m_panStartX;
+		const int dy = pos.y() - m_panStartY;
+
+		const int deltaTicks = -dx * TimePos::ticksPerBar() / qMax(1, m_ppb);
+		const int newHorPos = qBound(
+			m_leftRightScroll->minimum(),
+			m_panStartScrollX + deltaTicks,
+			m_leftRightScroll->maximum());
+		m_leftRightScroll->setValue(newHorPos);
+
+		const int deltaKeys = -dy / qMax(1, m_keyLineHeight);
+		const int newVerPos = qBound(
+			m_topBottomScroll->minimum(),
+			m_panStartScrollY + deltaKeys,
+			m_topBottomScroll->maximum());
+		m_topBottomScroll->setValue(newVerPos);
+
+		m_lastMouseX = pos.x();
+		m_lastMouseY = pos.y();
+		return;
+	}
 
 	if( m_action == Action::None && me->buttons() == 0 )
 	{
@@ -2776,7 +2824,7 @@ void PianoRoll::mouseMoveEvent( QMouseEvent * me )
 				--m_selectedKeys;
 			}
 		}
-		else if( ( m_editMode == EditMode::Draw && me->buttons() & Qt::RightButton )
+		else if( ( m_mouseDownRight && ( me->buttons() & Qt::RightButton ) )
 				|| ( m_editMode == EditMode::Erase && me->buttons() ) )
 		{
 			// holding down right-click to delete notes or holding down
@@ -2819,6 +2867,11 @@ void PianoRoll::mouseMoveEvent( QMouseEvent * me )
 					)
 					)
 				{
+					if (!m_rightClickEraseCheckpointed)
+					{
+						m_midiClip->addJournalCheckPoint();
+						m_rightClickEraseCheckpointed = true;
+					}
 					// delete this note
 					it = m_midiClip->removeNote(it);
 					Engine::getSong()->setModified();
@@ -3200,7 +3253,11 @@ void PianoRoll::dragNotes(int x, int y, bool alt, bool shift, bool ctrl)
 			off_ticks = floor(off_ticks / quantization()) * quantization();
 		}
 
-		auto selectedNotes = m_drawingNewNote ? std::vector({m_drawingNewNote}) : getSelectedNotes();
+		auto selectedNotes = getSelectedNotes();
+		if (selectedNotes.empty() && m_drawingNewNote)
+		{
+			selectedNotes.push_back(m_drawingNewNote);
+		}
 
 		// Only apply shifting algorithm if a note isn't currently being drawn (which requires shift to be held)
 		if (shift && !m_drawingNewNote)
@@ -3733,26 +3790,26 @@ void PianoRoll::paintEvent(QPaintEvent * pe )
 			return (topKey - key) * m_keyLineHeight + keyAreaTop() - 1;
 		};
 
-		// -- Begin ghost MIDI clip
-		if( !m_ghostNotes.empty() )
+		// -- Begin ghost MIDI clip(s)
+		auto drawGhostNoteList = [&](const NoteVector& ghostList, int tickOffset)
 		{
-			for( const Note *note : m_ghostNotes )
+			for (const Note* note : ghostList)
 			{
 				int len_ticks = note->length();
 
-				if( len_ticks == 0 )
+				if (len_ticks == 0)
 				{
 					continue;
 				}
-				else if( len_ticks < 0 )
+				else if (len_ticks < 0)
 				{
 					len_ticks = 4;
 				}
 
-				int pos_ticks = note->pos();
+				int pos_ticks = note->pos() + tickOffset;
 
 				int note_width = len_ticks * m_ppb / TimePos::ticksPerBar();
-				const int x = ( pos_ticks - m_currentPosition ) *
+				const int x = (pos_ticks - m_currentPosition) *
 						m_ppb / TimePos::ticksPerBar();
 				// skip this note if not in visible area at all
 				if (!(x + note_width >= 0 && x <= width() - m_whiteKeyWidth))
@@ -3763,17 +3820,60 @@ void PianoRoll::paintEvent(QPaintEvent * pe )
 				// is the note in visible area?
 				if (note->key() > bottomKey && note->key() <= topKey)
 				{
-
-					// we've done and checked all, let's draw the note
 					drawNoteRect(
 						p, x + m_whiteKeyWidth, noteYPos(note->key()), note_width,
 						note, m_ghostNoteColor, m_ghostNoteTextColor, m_selectedNoteColor,
 						m_ghostNoteOpacity, m_ghostNoteBorders, drawNoteNames);
 				}
+			}
+		};
 
+		if (!m_ghostNotes.empty())
+		{
+			drawGhostNoteList(m_ghostNotes, 0);
+		}
+		else if (Track* currentTrack = m_midiClip->getTrack())
+		{
+			// Automatically render ghost notes from other tracks in the same pattern or song
+			if (TrackContainer* container = currentTrack->trackContainer())
+			{
+				const bool isPatternStore = (container == Engine::patternStore());
+				const TimePos curStart = m_midiClip->startPosition();
+				const TimePos curEnd = m_midiClip->endPosition();
+
+				for (Track* track : container->tracks())
+				{
+					if (!track || track == currentTrack || track->type() != Track::Type::Instrument)
+					{
+						continue;
+					}
+					for (Clip* clip : track->getClips())
+					{
+						auto* otherMidi = dynamic_cast<const MidiClip*>(clip);
+						if (!otherMidi || otherMidi == m_midiClip)
+						{
+							continue;
+						}
+						if (isPatternStore)
+						{
+							if (otherMidi->startPosition() == curStart)
+							{
+								drawGhostNoteList(otherMidi->notes(), 0);
+							}
+						}
+						else
+						{
+							if (otherMidi->endPosition() > curStart && otherMidi->startPosition() < curEnd)
+							{
+								const int tickOffset = otherMidi->startPosition().getTicks() - curStart.getTicks();
+								drawGhostNoteList(otherMidi->notes(), tickOffset);
+							}
+						}
+					}
+				}
 			}
 		}
-		// -- End ghost MIDI clip
+		// -- End ghost MIDI clip(s)
 
 		for( const Note *note : m_midiClip->notes() )
 		{
@@ -4218,6 +4318,31 @@ void PianoRoll::wheelEvent(QWheelEvent * we )
 		m_leftRightScroll->setValue(m_leftRightScroll->value() + ticks - newTicks);
 		// update combobox with zooming-factor
 		m_zoomingModel.setValue( z );
+	}
+	else if (we->modifiers() & Qt::AltModifier)
+	{
+		// Alt + Mouse Wheel zooms vertically centered on the cursor's key position
+		const int delta = we->angleDelta().y() != 0 ? we->angleDelta().y() : we->angleDelta().x();
+		int zy = m_zoomingYModel.value();
+		if (delta > 0)
+		{
+			zy++;
+		}
+		else if (delta < 0)
+		{
+			zy--;
+		}
+		zy = qBound(0, zy, m_zoomingYModel.size() - 1);
+
+		if (zy != m_zoomingYModel.value())
+		{
+			const int keyUnderMouse = getKey(pos.y());
+			const int distanceFromBottom = keyAreaBottom() - 1 - pos.y();
+			m_zoomingYModel.setValue(zy);
+			const int newStartKey = keyUnderMouse - distanceFromBottom / qMax(1, m_keyLineHeight);
+			const int newScrollPos = qBound(0, m_totalKeysToScroll - newStartKey, m_totalKeysToScroll);
+			m_topBottomScroll->setValue(newScrollPos);
+		}
 	}
 
 	// FIXME: Reconsider if determining orientation is necessary in Qt6.

@@ -267,7 +267,8 @@ private:
 		ChangeNoteProperty,
 		ResizeNoteEditArea,
 		Knife,
-		Strum
+		Strum,
+		PanCanvas
 	};
 
 	enum class NoteEditMode
@@ -454,6 +455,13 @@ private:
 	EditMode m_strumMode; //< mode they where in before entering strum mode
 
 	bool m_mouseDownRight; //true if right click is being held down
+	bool m_rightClickEraseCheckpointed = false;
+
+	// Middle-click canvas panning state
+	int m_panStartX = 0;
+	int m_panStartY = 0;
+	int m_panStartScrollX = 0;
+	int m_panStartScrollY = 0;
 
 	TimeLineWidget * m_timeLine;
 	bool m_scrollBack;
