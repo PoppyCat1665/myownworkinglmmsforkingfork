@@ -37,7 +37,7 @@ QTreeView::branch:has-children:closed {
 }
 
 QMdiArea {
-	background-color: #14101A;
+	background-color: #14171D;
 }
 
 lmms--gui--FileBrowser QCheckBox
@@ -52,20 +52,20 @@ lmms--gui--Knob {
 }
 
 lmms--gui--AutomationEditor {
-	color: #ffffff;
-	background-color: #141616;
-	qproperty-backgroundShade: rgba(255, 255, 255, 15);
-	qproperty-nodeInValueColor: rgba(103, 73, 194, 150);
-	qproperty-nodeOutValueColor: rgba(125, 40, 40, 150);
-	qproperty-nodeTangentLineColor: rgba(200, 200, 200, 255);
-	qproperty-crossColor: rgba(215, 210, 254, 150);
+	color: #D8DEE9;
+	background-color: #181B22;
+	qproperty-backgroundShade: rgba(255, 255, 255, 12);
+	qproperty-nodeInValueColor: rgba(183, 148, 244, 160);
+	qproperty-nodeOutValueColor: rgba(246, 135, 179, 160);
+	qproperty-nodeTangentLineColor: rgba(216, 222, 233, 220);
+	qproperty-crossColor: rgba(183, 148, 244, 150);
 	/* Grid colors */
-	qproperty-lineColor: #292929;
-	qproperty-beatLineColor: #4a3bba;
-	qproperty-barLineColor: #8173fe;
+	qproperty-lineColor: #242934;
+	qproperty-beatLineColor: #4C3F78;
+	qproperty-barLineColor: #B794F4;
 
-	qproperty-graphColor: rgba(69,42,153,180);
-	qproperty-scaleColor: #262b30;
+	qproperty-graphColor: rgba(183, 148, 244, 120);
+	qproperty-scaleColor: #20242D;
 	qproperty-ghostNoteColor: rgba(248, 248, 255, 125);
 	qproperty-detuningNoteColor: rgba(248, 11, 11, 125);
 	qproperty-ghostSampleColor: rgba(125, 125, 125, 125);
@@ -170,8 +170,8 @@ QMenu::indicator:selected {
 
 lmms--gui--PositionLine {
 	qproperty-tailGradient: true;
-	qproperty-lineColor: rgb(255, 255, 255);
-	qproperty-recordingColor: rgb(255, 71, 87);
+	qproperty-lineColor: #F687B3;
+	qproperty-recordingColor: #FF5C8A;
 }
 
 lmms--gui--PianoRoll {
@@ -381,31 +381,59 @@ lmms--gui--EffectRackView QScrollBar::down-arrow:vertical:disabled { background-
 /* background for song editor and pattern editor */
 
 lmms--gui--TrackContainerView QFrame {
-	background-color: #262b30;
+	background-color: #20242D;
 }
 
 /* background for track controls */
 lmms--gui--TrackView > QWidget {
-	background-color: #3B424A;
+	background-color: #282D38;
 }
 
+/* cohesive dark slate base for all buttons */
+QPushButton {
+	background-color: #2D323E;
+	color: #D8DEE9;
+	border: 1px solid #3E4554;
+	border-radius: 4px;
+	padding: 3px 8px;
+}
+
+QPushButton:hover {
+	background-color: #363C4A;
+	border-color: #B794F4;
+}
+
+QPushButton:pressed,
+QPushButton:checked {
+	background-color: #3D2B4C;
+	border-color: #F687B3;
+	color: #F687B3;
+}
+
+QPushButton:disabled {
+	background-color: #232730;
+	color: #6E7685;
+	border-color: #2E3440;
+}
 
 QPushButton#btn {
-	color: #d1d8e4;
-	padding: 2 4;
-	border: 1 solid #000;
-	border-radius: 3;
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 20%), stop:0.1 rgba(255, 255, 255, 4%), stop:0.9 rgba(0, 0, 0, 4%), stop:1 rgba(0, 0, 0, 40%));
+	color: #D8DEE9;
+	padding: 2px 6px;
+	border: 1px solid #3E4554;
+	border-radius: 4px;
+	background-color: #2D323E;
 }
 
 QPushButton#btn:hover {
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 25%), stop:0.1 rgba(255, 255, 255, 7%), stop:0.9 rgba(255, 255, 255, 4%), stop:1 rgba(0, 0, 0, 35%));
+	background-color: #363C4A;
+	border-color: #B794F4;
 }
 
 QPushButton#btn:pressed,
 QPushButton#btn:checked {
-	color: #E056C4;
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(0, 0, 0, 25%), stop:0.1 transparent, stop:0.9 rgba(0, 0, 0, 15%), stop:1 rgba(0, 0, 0, 35%));
+	color: #F687B3;
+	background-color: #3D2B4C;
+	border-color: #F687B3;
 }
 
 /* autoscroll, loop, stop behaviour toggle buttons */
@@ -413,11 +441,11 @@ QPushButton#btn:checked {
 /* track background config */
 lmms--gui--TrackContentWidget {
 	/* colors */
-	qproperty-darkerColor: #0C0E0F;
-	qproperty-lighterColor: #14151A;
-	qproperty-coarseGridColor: #3C444C;
-	qproperty-fineGridColor: #262B30;
-	qproperty-horizontalColor: #3C444C;
+	qproperty-darkerColor: #181B22;
+	qproperty-lighterColor: #1E222B;
+	qproperty-coarseGridColor: #323846;
+	qproperty-fineGridColor: #242934;
+	qproperty-horizontalColor: #2C323F;
 	qproperty-embossColor: rgba(0, 0, 0, 0);
 	
 	/* line widths */
@@ -461,11 +489,10 @@ QPushButton#btn-mute,
 QPushButton#btn-mute-inv:checked,
 QPushButton#btn-solo,
 lmms--gui--TrackOperationsWidget QPushButton {
-	border: 1 solid #080b12;
-	border-top: 1 solid #0e1218;
-	border-bottom: 1 solid #03060b;
-	border-radius: 2;
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 20%), stop:0.1 rgba(255, 255, 255, 2%), stop:0.9 rgba(0, 0, 0, 2%), stop:1 rgba(0, 0, 0, 40%));
+	border: 1px solid #3E4554;
+	border-radius: 3px;
+	background-color: #2D323E;
+	color: #D8DEE9;
 }
 
 QPushButton#btn-stepper-down::menu-indicator,
@@ -506,26 +533,28 @@ QPushButton#btn-stepper-right:hover,
 QPushButton#btn-mute:hover,
 QPushButton#btn-solo:hover,
 lmms--gui--TrackOperationsWidget QPushButton:hover {
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 25%), stop:0.1 rgba(255, 255, 255, 7%), stop:0.9 transparent, stop:1 rgba(0, 0, 0, 35%));
+	background-color: #363C4A;
+	border-color: #B794F4;
 }
 
 QPushButton#btn-stepper-down:pressed,
 QPushButton#btn-stepper-left:pressed,
 QPushButton#btn-stepper-right:pressed,
 lmms--gui--TrackOperationsWidget QPushButton:pressed {
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(0, 0, 0, 25%), stop:0.1 transparent, stop:0.8 rgba(0, 0, 0, 15%), stop:1 rgba(0, 0, 0, 35%));
+	background-color: #252934;
+	border-color: #F687B3;
 }
 
 QPushButton#btn-mute-inv,
 QPushButton#btn-mute:checked {
 	image: url("resources:speaker_slash.svg");
-	border: 1 solid #890120;
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #e2515b, stop:0.1 #d40237, stop:0.9 #d40237, stop:1 #900122);
+	border: 1px solid #9B2C4A;
+	background-color: #7A233B;
 }
 
 QPushButton#btn-solo:checked {
-	border: 1 solid #055f89;
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #5aa8d9, stop:0.1 #2696d1, stop:0.9 #2696d1, stop:1 #16638c);
+	border: 1px solid #4FD1C5;
+	background-color: #255A58;
 }
 
 QPushButton#btn-close {
@@ -630,8 +659,8 @@ QWidget#mainToolbar {
 /* smaller toolbars */
 
 QToolBar {
-	background: #211B2B;
-	border-bottom: 1px solid #352B44;
+	background: #1D2129;
+	border-bottom: 1px solid #2E3440;
 	padding: 3px;
 	spacing: 2px;
 }
@@ -646,35 +675,35 @@ QToolBar::separator {
 QToolButton, QToolButton::menu-button {
 	margin: 1px;
 	padding: 4px 5px;
-	border: 1px solid #352B44;
+	border: 1px solid #363D4C;
 	border-radius: 4px;
-	background: #292235;
+	background: #262B35;
 	font-size: 10px;
-	color: #EFE6F7;
+	color: #D8DEE9;
 }
 
 QToolButton:hover {
-	border: 1px solid #C084FC;
+	border: 1px solid #B794F4;
 	border-radius: 4px;
-	background: #352B44;
+	background: #323846;
 }
 
 QToolButton:hover:checked {
-	border: 1px solid #E056C4;
+	border: 1px solid #F687B3;
 	border-radius: 4px;
-	background: #6B2666;
+	background: #4A2B5E;
 }
 
 QToolButton:pressed {
-	border: 1px solid #E056C4;
+	border: 1px solid #F687B3;
 	border-radius: 4px;
-	background: #43284F;
+	background: #382447;
 }
 
 QToolButton:checked {
-	border: 1px solid #E056C4;
+	border: 1px solid #B794F4;
 	border-radius: 4px;
-	background: #5C245A;
+	background: #3D2B4C;
 }
 
 /* buttons with combined menu */
@@ -790,16 +819,40 @@ lmms--gui--MixerView QPushButton,
 lmms--gui--EffectRackView QPushButton,
 lmms--gui--ControllerRackView QPushButton {
 	font-size: 10px;
+	background-color: #2D323E;
+	color: #D8DEE9;
+	border: 1px solid #3E4554;
+	border-radius: 4px;
+	padding: 3px 6px;
+}
+
+lmms--gui--MixerView QPushButton:hover,
+lmms--gui--EffectRackView QPushButton:hover,
+lmms--gui--ControllerRackView QPushButton:hover {
+	background-color: #363C4A;
+	border-color: #B794F4;
+}
+
+lmms--gui--MixerView QPushButton#newChannelBtn {
+	background-color: #2D323E;
+	border: 1px solid #3E4554;
+	border-radius: 4px;
+	color: #D8DEE9;
+}
+
+lmms--gui--MixerView QPushButton#newChannelBtn:hover {
+	background-color: #363C4A;
+	border-color: #B794F4;
 }
 
 lmms--gui--MixerChannelView {
-	background: #14161A;
-	color: #d1d8e4;
-	qproperty-backgroundActive: #3B424A;
-	qproperty-strokeOuterActive: #262B30;
-	qproperty-strokeOuterInactive: #262B30;
-	qproperty-strokeInnerActive: #0C0D0F;
-	qproperty-strokeInnerInactive: #0C0D0F;
+	background: #20242D;
+	color: #D8DEE9;
+	qproperty-backgroundActive: #2D323E;
+	qproperty-strokeOuterActive: #B794F4;
+	qproperty-strokeOuterInactive: #3E4554;
+	qproperty-strokeInnerActive: #181B22;
+	qproperty-strokeInnerInactive: #181B22;
 }
 
 lmms--gui--MixerChannelView QGraphicsView {
@@ -834,17 +887,17 @@ lmms--gui--TimeLineWidget {
 	    - LoopBrush: Brush to paint the main portion of the rectangle
 	    - LoopInnerColor: Color used to paint the inlayed border
 	    - LoopHandleColor: Color used to paint loop marker handles */
-	qproperty-inactiveLoopColor: #3B424A;
-	qproperty-inactiveLoopBrush: #3B424A;
-	qproperty-inactiveLoopInnerColor: #3B424A;
-	qproperty-inactiveLoopHandleColor: rgba( 192, 192, 192, 100 );
+	qproperty-inactiveLoopColor: #363D4C;
+	qproperty-inactiveLoopBrush: #2D323E;
+	qproperty-inactiveLoopInnerColor: #363D4C;
+	qproperty-inactiveLoopHandleColor: rgba( 216, 222, 233, 110 );
 
 	/* Properties for the loop indicator rectangle in active state.
 	   See above for detailed description. */
-	qproperty-activeLoopColor: #C03EAD;
-	qproperty-activeLoopBrush: #C03EAD;
-	qproperty-activeLoopInnerColor: #C03EAD;
-	qproperty-activeLoopHandleColor: rgba( 192, 192, 192, 200 );
+	qproperty-activeLoopColor: #B794F4;
+	qproperty-activeLoopBrush: rgba( 183, 148, 244, 70 );
+	qproperty-activeLoopInnerColor: #F687B3;
+	qproperty-activeLoopHandleColor: rgba( 246, 135, 179, 200 );
 
 	/* Vertical padding for the loop indicator rectangle.
 	   A value of zero draws the rectangle at the full height of the widget. */
@@ -852,8 +905,8 @@ lmms--gui--TimeLineWidget {
 	/* Width of loop marker handles (when handle mode is active) */
 	qproperty-loopHandleWidth: 8;
 
-	qproperty-barLineColor: rgb( 192, 192, 192 );
-	qproperty-barNumberColor: rgb( 192, 192, 192 );
+	qproperty-barLineColor: #7A8499;
+	qproperty-barNumberColor: #A6B0C3;
 }
 
 lmms--gui--TrackContainerView QLabel
@@ -915,17 +968,17 @@ lmms--gui--SubWindow {
     /* Qt renders its own pixellated header. This can't be easily disabled.
         Hide it by making it invisible via style. */
     background-color: #00000000;
-	color: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1, stop:0 #090909, stop:0.05 #3D454F, stop:1 #262B30);
-	qproperty-activeColor: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1 stop:0 #090909, stop:0.05 #636c7a, stop:1 #343840);
-    qproperty-backgroundColor: #262B30;
-	qproperty-textShadowColor: #000;
-	qproperty-borderColor: #5c6b7a;
+	color: #222630;
+	qproperty-activeColor: #2D323E;
+    qproperty-backgroundColor: #20242D;
+	qproperty-textShadowColor: #14171D;
+	qproperty-borderColor: #3E4554;
 	qproperty-topRadius: 10;
 }
 
 /* Subwindow title text */
 lmms--gui--SubWindow > QLabel {
-	color: #d1d8e4;
+	color: #D8DEE9;
 	font-size: 12px;
 	font-style: normal;
 }
@@ -1223,14 +1276,14 @@ lmms--gui--BarModelEditor {
 /* palette information  */
 
 lmms--gui--LmmsPalette {
-	qproperty-background: #241E2B;
-	qproperty-windowText: #E879D9;
-	qproperty-base: #14101A;
-	qproperty-text: #EFE6F7;
-	qproperty-button: #3B3147;
-	qproperty-shadow: rgb(0,0,0);
-	qproperty-buttonText: #EFE6F7;
+	qproperty-background: #20242D;
+	qproperty-windowText: #D8DEE9;
+	qproperty-base: #181B22;
+	qproperty-text: #D8DEE9;
+	qproperty-button: #2D323E;
+	qproperty-shadow: #101217;
+	qproperty-buttonText: #D8DEE9;
 	qproperty-brightText: #FFFFFF;
-	qproperty-highlight: #8B2F82;
-	qproperty-highlightedText: #FFFFFF;
+	qproperty-highlight: #B794F4;
+	qproperty-highlightedText: #14171D;
 }
