@@ -1,142 +1,203 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   width="64"
-   height="64"
-   id="svg4034"
-   version="1.1"
-   inkscape:version="0.92.3 (2405546, 2018-03-11)"
-   inkscape:export-filename="64x64@2.png"
-   inkscape:export-xdpi="192"
-   inkscape:export-ydpi="192"
-   sodipodi:docname="lmms.svg">
-  <defs
-     id="defs4036">
-    <filter
-       inkscape:collect="always"
-       style="color-interpolation-filters:sRGB"
-       id="filter4173"
-       x="-0.011714286"
-       width="1.0234286"
-       y="-0.0123"
-       height="1.0246">
-      <feGaussianBlur
-         inkscape:collect="always"
-         stdDeviation="0.205"
-         id="feGaussianBlur4175" />
-    </filter>
-    <linearGradient
-       gradientTransform="translate(0,32)"
-       inkscape:collect="always"
-       xlink:href="#linearGradient4244-6"
-       id="linearGradient866"
-       x1="35"
-       y1="-14"
-       x2="35"
-       y2="27"
-       gradientUnits="userSpaceOnUse" />
-    <linearGradient
-       id="linearGradient4244-6"
-       inkscape:collect="always">
-      <stop
-         id="stop4428"
-         offset="0"
-         style="stop-color:#27ab5f;stop-opacity:1" />
-      <stop
-         id="stop4430"
-         offset="1"
-         style="stop-color:#249a56;stop-opacity:1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep midnight-purple & violet squircle background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#281B45"/>
+      <stop offset="48%" stop-color="#1E1633"/>
+      <stop offset="100%" stop-color="#130D22"/>
     </linearGradient>
+
+    <!-- Soft ambient nebula glow behind the note -->
+    <radialGradient id="nebulaGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#A855F7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#130D22" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Neon pink-purple rim border gradient -->
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF85DF"/>
+      <stop offset="50%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#F43F9E"/>
+    </linearGradient>
+
+    <!-- Top inner glass sheen -->
+    <linearGradient id="topSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="35%" stop-color="#F5D0FE" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Main 3D pinkish-purple note & beam gradient -->
+    <linearGradient id="noteGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFB8EE"/>
+      <stop offset="32%" stop-color="#F452C4"/>
+      <stop offset="70%" stop-color="#C026D3"/>
+      <stop offset="100%" stop-color="#7E22CE"/>
+    </linearGradient>
+
+    <!-- Glossy highlight gradient for note edges -->
+    <linearGradient id="noteHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FBCFE8" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Glowing pink paw pad gradient -->
+    <radialGradient id="pawPadGrad" cx="42%" cy="35%" r="62%">
+      <stop offset="0%" stop-color="#FFE4F7"/>
+      <stop offset="45%" stop-color="#FF7AD9"/>
+      <stop offset="100%" stop-color="#DB2777"/>
+    </radialGradient>
+
+    <!-- Sparkle star gradient -->
+    <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FBCFE8"/>
+      <stop offset="100%" stop-color="#E879F9" stop-opacity="0.6"/>
+    </radialGradient>
+
+    <!-- Drop shadow for hero note -->
+    <filter id="noteShadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#090414" flood-opacity="0.75"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#EC4899" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- Soft neon glow for sparkles & rim -->
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle squircle clip -->
+    <clipPath id="squircleClip">
+      <rect x="24" y="24" width="464" height="464" rx="108" ry="108"/>
+    </clipPath>
   </defs>
-  <sodipodi:namedview
-     id="base"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:pageopacity="0.0"
-     inkscape:pageshadow="2"
-     inkscape:zoom="1.4142135"
-     inkscape:cx="210.86487"
-     inkscape:cy="3.375495"
-     inkscape:current-layer="svg4034"
-     showgrid="true"
-     inkscape:grid-bbox="true"
-     inkscape:document-units="px"
-     inkscape:window-width="1366"
-     inkscape:window-height="705"
-     inkscape:window-x="253"
-     inkscape:window-y="1072"
-     inkscape:window-maximized="1"
-     showguides="false"
-     inkscape:guide-bbox="true"
-     inkscape:snap-bbox="true"
-     inkscape:object-nodes="true">
-    <inkscape:grid
-       type="xygrid"
-       id="grid4042" />
-    <sodipodi:guide
-       position="37,4"
-       orientation="0,1"
-       id="guide4951"
-       inkscape:locked="false" />
-    <sodipodi:guide
-       position="38,60"
-       orientation="0,1"
-       id="guide4955"
-       inkscape:locked="false" />
-    <sodipodi:guide
-       position="-19,32"
-       orientation="0,1"
-       id="guide4957"
-       inkscape:locked="false" />
-  </sodipodi:namedview>
-  <metadata
-     id="metadata4039">
-    <rdf:RDF>
-      <cc:Work
-         rdf:about="">
-        <dc:format>image/svg+xml</dc:format>
-        <dc:type
-           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title />
-      </cc:Work>
-    </rdf:RDF>
-  </metadata>
-  <rect
-     rx="4"
-     y="4"
-     x="4"
-     height="56"
-     width="56"
-     id="rect5093"
-     style="display:inline;opacity:0.98999999;fill:#34d07b;fill-opacity:1;stroke:none;stroke-opacity:1" />
-  <rect
-     rx="3"
-     y="5"
-     x="5"
-     height="54"
-     width="54"
-     id="rect5095"
-     style="display:inline;opacity:1;fill:url(#linearGradient866);fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
-  <path
-     sodipodi:nodetypes="ccccccccccccccccc"
-     inkscape:connector-curvature="0"
-     id="path5085-3-6"
-     d="M 32,13 11,25 v 24 l 7,4 7,-4 v -8 l -7,-4 v -8 l 14,-8 14,8 v 8 l -7,4 v 8 l 7,4 7,-4 V 25 Z"
-     style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.15;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.97797471;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;filter:url(#filter4173);color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
-  <path
-     sodipodi:nodetypes="ccccccccccccccccc"
-     inkscape:connector-curvature="0"
-     id="path5085-3"
-     d="M 32,11 11,23 v 24 l 7,4 7,-4 v -8 l -7,-4 v -8 l 14,-8 14,8 v 8 l -7,4 v 8 l 7,4 7,-4 V 23 Z"
-     style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.97797471;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;filter:url(#filter5497);color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+
+  <!-- Outer subtle neon rim aura -->
+  <rect x="24" y="24" width="464" height="464" rx="108" ry="108"
+        fill="none" stroke="url(#rimGrad)" stroke-width="6" opacity="0.45" filter="url(#neonGlow)"/>
+
+  <!-- Squircle badge base -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="24" y="24" width="464" height="464" fill="url(#bgGrad)"/>
+
+    <!-- Ambient pink-violet nebula glow -->
+    <circle cx="256" cy="264" r="220" fill="url(#nebulaGlow)"/>
+
+    <!-- Top glass sheen -->
+    <ellipse cx="256" cy="95" rx="215" ry="95" fill="url(#topSheen)"/>
+
+    <!-- Playful tiny floating cat paw prints in background -->
+    <g fill="#F472B6" opacity="0.24" transform="translate(106, 148) rotate(-24) scale(0.72)">
+      <ellipse cx="0" cy="8" rx="15" ry="12"/>
+      <circle cx="-15" cy="-10" r="6"/>
+      <circle cx="-5" cy="-16" r="6"/>
+      <circle cx="7" cy="-16" r="6"/>
+      <circle cx="16" cy="-9" r="6"/>
+    </g>
+    <g fill="#C084FC" opacity="0.22" transform="translate(402, 378) rotate(22) scale(0.65)">
+      <ellipse cx="0" cy="8" rx="15" ry="12"/>
+      <circle cx="-15" cy="-10" r="6"/>
+      <circle cx="-5" cy="-16" r="6"/>
+      <circle cx="7" cy="-16" r="6"/>
+      <circle cx="16" cy="-9" r="6"/>
+    </g>
+    <g fill="#F9A8D4" opacity="0.18" transform="translate(102, 388) rotate(-14) scale(0.52)">
+      <ellipse cx="0" cy="8" rx="15" ry="12"/>
+      <circle cx="-15" cy="-10" r="6"/>
+      <circle cx="-5" cy="-16" r="6"/>
+      <circle cx="7" cy="-16" r="6"/>
+      <circle cx="16" cy="-9" r="6"/>
+    </g>
+
+    <!-- Soft pastel bokeh sparkles -->
+    <circle cx="136" cy="96" r="10" fill="#FBCFE8" opacity="0.22"/>
+    <circle cx="136" cy="96" r="4.5" fill="#FBCFE8" opacity="0.8"/>
+    <circle cx="384" cy="112" r="9" fill="#E9D5FF" opacity="0.22"/>
+    <circle cx="384" cy="112" r="4" fill="#E9D5FF" opacity="0.85"/>
+    <circle cx="418" cy="245" r="11" fill="#F9A8D4" opacity="0.22"/>
+    <circle cx="418" cy="245" r="5" fill="#F9A8D4" opacity="0.75"/>
+    <circle cx="96" cy="272" r="9" fill="#DDD6FE" opacity="0.20"/>
+    <circle cx="96" cy="272" r="4" fill="#DDD6FE" opacity="0.75"/>
+    <circle cx="290" cy="420" r="10" fill="#FBCFE8" opacity="0.20"/>
+    <circle cx="290" cy="420" r="4.5" fill="#FBCFE8" opacity="0.7"/>
+    <circle cx="176" cy="418" r="3" fill="#FFFFFF" opacity="0.75"/>
+    <circle cx="332" cy="84" r="3" fill="#FFFFFF" opacity="0.8"/>
+
+    <!-- Hero Beamed Eighth Note with Cat Paw Primary Note Head -->
+    <g filter="url(#noteShadow)">
+      <!-- Left stem (from paw note head up to beam) -->
+      <path d="M 218 308 L 218 142 C 218 134 224 128 232 126 L 372 96 C 382 94 390 101 390 111 L 390 296 L 364 296 L 364 148 L 244 174 L 244 308 Z"
+            fill="url(#noteGrad)"/>
+
+      <!-- Top glossy beam highlight -->
+      <path d="M 224 140 C 224 135 228 131 234 130 L 370 100 C 378 98 384 103 384 110 L 384 118 L 224 152 Z"
+            fill="url(#noteHighlight)"/>
+
+      <!-- Secondary (right) glossy note head -->
+      <g transform="translate(342, 305) rotate(-18)">
+        <ellipse cx="0" cy="0" rx="48" ry="36" fill="url(#noteGrad)"/>
+        <ellipse cx="-8" cy="-12" rx="28" ry="12" fill="url(#noteHighlight)"/>
+      </g>
+
+      <!-- Primary (left) Cat Paw Print Note Head -->
+      <g transform="translate(178, 326) rotate(-12)">
+        <!-- Outer note-head silhouette cradling the paw -->
+        <ellipse cx="0" cy="6" rx="68" ry="56" fill="url(#noteGrad)"/>
+        <ellipse cx="-14" cy="-22" rx="34" ry="14" fill="url(#noteHighlight)"/>
+
+        <!-- Main cat paw metacarpal pad -->
+        <path d="M 0 -10
+                 C 22 -10 38 6 36 22
+                 C 34 36 20 42 8 38
+                 C 3 36 -3 36 -8 38
+                 C -20 42 -34 36 -36 22
+                 C -38 6 -22 -10 0 -10 Z"
+              fill="url(#pawPadGrad)" filter="url(#neonGlow)"/>
+
+        <!-- 4 distinct glowing pink toe beans -->
+        <ellipse cx="-38" cy="-16" rx="12" ry="15" transform="rotate(-24 -38 -16)" fill="url(#pawPadGrad)" filter="url(#neonGlow)"/>
+        <ellipse cx="-14" cy="-32" rx="12.5" ry="16" transform="rotate(-8 -14 -32)" fill="url(#pawPadGrad)" filter="url(#neonGlow)"/>
+        <ellipse cx="14" cy="-32" rx="12.5" ry="16" transform="rotate(8 14 -32)" fill="url(#pawPadGrad)" filter="url(#neonGlow)"/>
+        <ellipse cx="38" cy="-16" rx="12" ry="15" transform="rotate(24 38 -16)" fill="url(#pawPadGrad)" filter="url(#neonGlow)"/>
+
+        <!-- Tiny specular shine dots on toe beans -->
+        <circle cx="-40" cy="-21" r="3" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="-16" cy="-38" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="12" cy="-38" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="36" cy="-21" r="3" fill="#FFFFFF" opacity="0.85"/>
+        <ellipse cx="-8" cy="4" rx="10" ry="5" transform="rotate(-12 -8 4)" fill="#FFFFFF" opacity="0.55"/>
+      </g>
+    </g>
+
+    <!-- 4-point twinkle stars -->
+    <g filter="url(#neonGlow)">
+      <!-- Big top-left star -->
+      <path d="M 118 190 Q 118 214 142 214 Q 118 214 118 238 Q 118 214 94 214 Q 118 214 118 190 Z"
+            fill="url(#starGrad)"/>
+      <!-- Top-right star -->
+      <path d="M 412 138 Q 412 158 432 158 Q 412 158 412 178 Q 412 158 392 158 Q 412 158 412 138 Z"
+            fill="url(#starGrad)"/>
+      <!-- Lower-center accent star -->
+      <path d="M 278 236 Q 278 250 292 250 Q 278 250 278 264 Q 278 250 264 250 Q 278 250 278 236 Z"
+            fill="#FFFFFF" opacity="0.95"/>
+      <!-- Bottom-right small twinkle -->
+      <path d="M 418 292 Q 418 304 430 304 Q 418 304 418 316 Q 418 304 406 304 Q 418 304 418 292 Z"
+            fill="url(#starGrad)"/>
+      <!-- Upper-center tiny twinkle -->
+      <path d="M 218 76 Q 218 87 229 87 Q 218 87 218 98 Q 218 87 207 87 Q 218 87 218 76 Z"
+            fill="#FFFFFF" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- Crisp inner squircle rim border -->
+  <rect x="24" y="24" width="464" height="464" rx="108" ry="108"
+        fill="none" stroke="url(#rimGrad)" stroke-width="5"/>
+  <rect x="28" y="28" width="456" height="456" rx="104" ry="104"
+        fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.22"/>
 </svg>
