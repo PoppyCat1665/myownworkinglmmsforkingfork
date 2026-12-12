@@ -1006,18 +1006,8 @@ void PianoRoll::drawNoteRect( QPainter & p, int x, int y,
 	auto const volumeRange = static_cast<float>(MaxVolume - MinVolume);
 	auto const volumeSpan = static_cast<float>(n->getVolume() - MinVolume);
 	float const volumeRatio = volumeSpan / volumeRange;
-	int volVal = qMin( 255, 100 + static_cast<int>( volumeRatio * 155.0f) );
-
-	// Panning
-	auto const panningRange = static_cast<float>(PanningRight - PanningLeft);
-	auto const leftPanSpan = static_cast<float>(PanningRight - n->getPanning());
-	auto const rightPanSpan = static_cast<float>(n->getPanning() - PanningLeft);
-
-	float leftPercent = qMin<float>( 1.0f, leftPanSpan / panningRange * 2.0f );
-	float rightPercent = qMin<float>( 1.0f, rightPanSpan / panningRange * 2.0f );
 
 	QColor col{noteCol};
-	QPen pen;
 
 	if( n->selected() )
 	{
@@ -1029,31 +1019,29 @@ void PianoRoll::drawNoteRect( QPainter & p, int x, int y,
 	const int noteHeight = m_keyLineHeight - 1 - borderWidth;
 	int noteWidth = width + 1 - borderWidth;
 
-	// adjust note to make it a bit faded if it has a lower volume
-	// in stereo using gradients
-	QColor lcol = QColor::fromHsv( col.hue(), col.saturation(),
-				       static_cast<int>(volVal * leftPercent), noteOpc );
-	QColor rcol = QColor::fromHsv( col.hue(), col.saturation(),
-				       static_cast<int>(volVal * rightPercent), noteOpc );
+	// Clean, flat velocity-scaled note fill with subtle rounded border
+	const float volFactor = 0.65f + 0.35f * volumeRatio;
+	QColor fillCol(
+		qBound(0, static_cast<int>(col.red() * volFactor), 255),
+		qBound(0, static_cast<int>(col.green() * volFactor), 255),
+		qBound(0, static_cast<int>(col.blue() * volFactor), 255),
+		noteOpc);
 
-	QLinearGradient gradient( x, y, x, y + noteHeight );
-	gradient.setColorAt( 0, rcol );
-	gradient.setColorAt( 1, lcol );
-	p.setBrush( gradient );
+	p.setBrush(fillCol);
 
-	QColor borderCol( col );
-	borderCol.setAlpha( qMin( 255, noteOpc + 40 ) );
+	QColor borderCol( col.lighter(125) );
+	borderCol.setAlpha( qMin( 255, noteOpc + 35 ) );
 
 	if ( borders )
 	{
-		p.setPen( borderCol );
+		p.setPen( QPen(borderCol, 1.0) );
 	}
 	else
 	{
 		p.setPen( Qt::NoPen );
 	}
 
-	p.drawRoundedRect( x, y, noteWidth, noteHeight, 2.0, 2.0 );
+	p.drawRoundedRect( x, y, noteWidth, noteHeight, 2.5, 2.5 );
 
 	// Draw note key text
 	if (drawNoteName)
@@ -3495,6 +3483,21 @@ void PianoRoll::paintEvent(QPaintEvent * pe )
 			else if (q < 6) { q = 6; }
 		}
     
+		// Shade natural vs sharp/flat key rows for clean, low-eye-strain contrast
+		{
+			const int lastRowKey = qMax(0, topKey - m_pianoKeysVisible);
+			int rowY = keyAreaTop();
+			const QColor naturalRowColor(0x24, 0x1E, 0x2E);
+			const QColor accidentalRowColor(0x1C, 0x17, 0x25);
+			for (int k = topKey; k >= lastRowKey; --k)
+			{
+				const bool isNatural = Piano::isWhiteKey(k);
+				p.fillRect(m_whiteKeyWidth, rowY, width() - m_whiteKeyWidth, m_keyLineHeight,
+					isNatural ? naturalRowColor : accidentalRowColor);
+				rowY += m_keyLineHeight;
+			}
+		}
+
 		p.setPen(m_lineColor);
 		for (tick = m_currentPosition - m_currentPosition % q,
 			x = xCoordOfTick(tick);
