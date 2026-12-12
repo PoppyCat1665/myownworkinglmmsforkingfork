@@ -413,7 +413,7 @@ void MidiClipView::bulkClearNotesOutOfBounds(QVector<ClipView*> clipvs)
 
 bool MidiClipView::isInStepPatternMode() const
 {
-	const bool displayPattern = fixedClips() || (pixelsPerBar() >= 96 && m_legacySEPattern);
+	const bool displayPattern = const_cast<MidiClipView*>(this)->fixedClips() || (pixelsPerBar() >= 96 && m_legacySEPattern);
 	return m_clip->m_clipType == MidiClip::Type::BeatClip && displayPattern;
 }
 
