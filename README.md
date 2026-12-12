@@ -1,36 +1,43 @@
 <div align="center">
 	<h1>
-	<img src="https://raw.githubusercontent.com/LMMS/artwork/master/Icon%20%26%20Mimetypes/lmms-64x64.svg" alt="LMMS Logo"><br>LMMS
+	<img src="https://raw.githubusercontent.com/LMMS/artwork/master/Icon%20%26%20Mimetypes/lmms-64x64.svg" alt="PMMS Logo"><br>PMMS
 	</h1>
-	<p>Cross-platform music production software</p>
+	<p>Pinkish-Purple Music Production Studio — a fork of LMMS with FL Studio-style Piano Roll &amp; Pattern Editor workflows</p>
 	<p>
-		<a href="https://lmms.io/">Website</a>
+		<a href="https://github.com/PoppyCat1665/myownworkinglmmsforkingfork/releases">Releases</a>
 		⦁︎
-		<a href="https://github.com/LMMS/lmms/releases">Releases</a>
+		<a href="https://github.com/PoppyCat1665/myownworkinglmmsforkingfork/actions">Builds</a>
 		⦁︎
-		<a href="https://lmms.io/documentation">User manual</a>
+		<a href="https://lmms.io/documentation">User manual (LMMS)</a>
 		⦁︎
-		<a href="https://lmms.io/showcase/">Showcase</a>
-		⦁︎
-		<a href="https://lmms.io/lsp/">Sharing platform</a>
-		⦁︎
-		<a href="https://github.com/LMMS/lmms/wiki">Developer wiki</a>
-		⦁︎
-		<a href="https://lmms.github.io/lmms">Internal documentation</a>
+		<a href="https://github.com/LMMS/lmms/wiki/Compiling">Build Guide</a>
 	</p>
 	<p>
-		<a href="https://github.com/LMMS/lmms/actions/workflows/build.yml"><img src="https://github.com/LMMS/lmms/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-		<a href="https://lmms.io/download"><img src="https://img.shields.io/github/release/LMMS/lmms.svg?maxAge=3600" 	alt="Latest stable release"></a>
-		<a href="https://github.com/LMMS/lmms/releases"><img src="https://img.shields.io/github/downloads/LMMS/lmms/total.svg?maxAge=3600" alt="Overall downloads on Github"></a>
-		<a href="https://discord.gg/3sc5su7"><img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Join the chat at Discord"></a>
-		<a href="https://explore.transifex.com/lmms/lmms"><img src="https://img.shields.io/badge/localise-on_transifex-green.svg"></a>
+		<a href="https://github.com/PoppyCat1665/myownworkinglmmsforkingfork/actions/workflows/build.yml"><img src="https://github.com/PoppyCat1665/myownworkinglmmsforkingfork/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+		<a href="https://github.com/PoppyCat1665/myownworkinglmmsforkingfork/releases"><img src="https://img.shields.io/github/v/release/PoppyCat1665/myownworkinglmmsforkingfork?include_prereleases&color=e056c4" alt="Latest release"></a>
 	</p>
 </div>
 
-What is LMMS?
+What is PMMS?
 --------------
 
-LMMS is an open-source cross-platform digital audio workstation designed for music production. It includes an advanced Piano Roll, Beat Sequencer, Song Editor, and Mixer for composing, arranging, and mixing music. It comes with 15+ synthesizer plugins by default, along with VST2 and SoundFont2 support.
+PMMS (Pinkish-Purple Music Production Studio) is a fork of LMMS designed around fast, intuitive FL Studio-inspired composition and a cohesive pinkish-purple dark theme.
+
+What's New in PMMS
+-------------------
+
+* **FL Studio-style Piano Roll (`fl-workflow`):**
+  * **Left-click empty grid:** Immediately places a grid-snapped note and lets you drag horizontally to adjust its length before releasing.
+  * **Left-click note body / right edge:** Move notes across pitch/time or resize note length smoothly.
+  * **Right-click / right-drag:** Immediately deletes notes under the cursor without switching to the Erase tool.
+  * **Smooth navigation:** Middle-click + drag pans both horizontally and vertically; `Ctrl + Wheel` zooms horizontally at the cursor; `Alt + Wheel` zooms vertically at the cursor.
+  * **Automatic ghost notes:** Displays notes from other instrument tracks in the same pattern (or overlapping song clips) with muted opacity.
+* **FL Studio-style Pattern / Step Sequencer:**
+  * **Left-click / drag** activates steps to paint rhythms; **right-click / drag** clears steps immediately.
+  * **Crisp 4-step beat pads:** Vector-rendered rounded pads with clear 4-step beat grouping, velocity-scaled brightness, and playhead highlight.
+* **Pinkish-Purple Rebrand & Fork Update Checker:**
+  * Pinkish-purple dark theme (`#E056C4` / `#B83CA5` / `#8B5CF6`) across the UI, Piano Roll, and Step Sequencer.
+  * **Help -> Check for Updates...** checks GitHub Releases on `PoppyCat1665/myownworkinglmmsforkingfork`.
 
 Features
 ---------
