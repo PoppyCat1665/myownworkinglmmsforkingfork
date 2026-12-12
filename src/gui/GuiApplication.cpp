@@ -91,7 +91,7 @@ GuiApplication::GuiApplication()
 	// Immediately register our SIGINT handler
 	createSocketNotifier();
 
-	QCoreApplication::setApplicationDisplayName( QStringLiteral("PMMS") );
+	QGuiApplication::setApplicationDisplayName( QStringLiteral("PMMS") );
 
 	// prompt the user to create the PMMS working directory (e.g. ~/Documents/lmms) if it doesn't exist
 	if ( !ConfigManager::inst()->hasWorkingDir() &&
