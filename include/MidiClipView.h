@@ -86,13 +86,30 @@ protected slots:
 
 protected:
 	void constructContextMenu( QMenu * ) override;
+	void contextMenuEvent( QContextMenuEvent * _cme ) override;
 	void mousePressEvent( QMouseEvent * _me ) override;
+	void mouseMoveEvent( QMouseEvent * _me ) override;
+	void mouseReleaseEvent( QMouseEvent * _me ) override;
 	void mouseDoubleClickEvent( QMouseEvent * _me ) override;
 	void paintEvent( QPaintEvent * pe ) override;
 	void wheelEvent( QWheelEvent * _we ) override;
 
 
 private:
+	enum class StepDragMode
+	{
+		None,
+		Activate,
+		Clear
+	};
+
+	bool isInStepPatternMode() const;
+	int stepAtPosition(const QPoint& pos) const;
+	void applyStepState(int step, bool enabled);
+
+	StepDragMode m_stepDragMode = StepDragMode::None;
+	int m_lastDraggedStep = -1;
+	bool m_stepDragCheckpointed = false;
 	QPixmap m_stepBtnOn0 = embed::getIconPixmap("step_btn_on_0");
 	QPixmap m_stepBtnOn200 = embed::getIconPixmap("step_btn_on_200");
 	QPixmap m_stepBtnOff = embed::getIconPixmap("step_btn_off");
