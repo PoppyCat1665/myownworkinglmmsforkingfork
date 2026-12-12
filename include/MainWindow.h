@@ -155,6 +155,7 @@ public slots:
 	void saveProjectAsDefaultTemplate();
 	void showSettingsDialog();
 	void aboutLMMS();
+	void checkForUpdates();
 	void help();
 	void toggleAutomationEditorWin();
 	void togglePatternEditorWin(bool forceShow = false);

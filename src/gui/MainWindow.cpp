@@ -29,11 +29,18 @@
 #include <QDesktopServices>
 #include <QDomElement>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QMdiArea>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QShortcut>
 #include <QSplitter>
+#include <QUrl>
+#include <QVersionNumber>
 
 #include "AboutDialog.h"
 #include "AutomationEditor.h"
@@ -384,8 +391,12 @@ void MainWindow::finalize()
 							this, SLOT(help()));
 	}
 
+	help_menu->addAction( embed::getIconPixmap( "reload" ),
+					tr( "Check for Updates..." ),
+					this, SLOT(checkForUpdates()));
+
 	help_menu->addSeparator();
-	help_menu->addAction( embed::getIconPixmap( "icon_small" ), tr( "About" ),
+	help_menu->addAction( embed::getIconPixmap( "icon_small" ), tr( "About PMMS" ),
 				  this, SLOT(aboutLMMS()));
 
 	// create tool-buttons
@@ -482,7 +493,7 @@ void MainWindow::finalize()
 		ConfigManager::inst()->value( "audioengine", "audiodev" ) ) )
 	{
 		QMessageBox::critical(nullptr, "Audio device setup failed",
-			tr("Failed to setup audio device for playback. Try adjusting your audio device settings (e.g. the sample rate), then restart LMMS."));
+			tr("Failed to setup audio device for playback. Try adjusting your audio device settings (e.g. the sample rate), then restart PMMS."));
 
 		// if so, offer the audio settings section of the setup dialog
 		SetupDialog sd( SetupDialog::ConfigTab::AudioSettings );
@@ -590,7 +601,7 @@ void MainWindow::resetWindowTitle()
 		title += " - " + tr( "Recover session. Please save your work!" );
 	}
 
-	setWindowTitle( title + " - " + tr( "LMMS %1" ).arg( LMMS_VERSION ) );
+	setWindowTitle( title + " - " + tr( "PMMS %1" ).arg( LMMS_VERSION ) );
 }
 
 
@@ -747,7 +758,7 @@ void MainWindow::openProject()
 {
 	if( mayChangeProject(false) )
 	{
-		FileDialog ofd( this, tr( "Open Project" ), "", tr( "LMMS (*.mmp *.mmpz)" ) );
+		FileDialog ofd( this, tr( "Open Project" ), "", tr( "PMMS / LMMS (*.mmp *.mmpz)" ) );
 
 		ofd.setDirectory( ConfigManager::inst()->userProjectsDir() );
 		ofd.setFileMode( FileDialog::ExistingFiles );
@@ -913,6 +924,92 @@ void MainWindow::showSettingsDialog()
 void MainWindow::aboutLMMS()
 {
 	AboutDialog(this).exec();
+}
+
+
+void MainWindow::checkForUpdates()
+{
+	constexpr auto releasesApiUrl = "https://api.github.com/repos/PoppyCat1665/myownworkinglmmsforkingfork/releases/latest";
+	constexpr auto releasesPageUrl = "https://github.com/PoppyCat1665/myownworkinglmmsforkingfork/releases";
+
+	auto* manager = new QNetworkAccessManager(this);
+	QNetworkRequest request(QUrl(QString::fromLatin1(releasesApiUrl)));
+	request.setHeader(QNetworkRequest::UserAgentHeader,
+		QStringLiteral("PMMS/%1").arg(QString::fromLatin1(LMMS_VERSION)));
+	request.setRawHeader("Accept", "application/vnd.github+json");
+
+	QNetworkReply* reply = manager->get(request);
+	connect(reply, &QNetworkReply::finished, this, [this, manager, reply, releasesPageUrl]()
+	{
+		reply->deleteLater();
+		manager->deleteLater();
+
+		const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+		if (httpStatus == 404)
+		{
+			const auto choice = QMessageBox::information(this, tr("Check for Updates"),
+				tr("No published GitHub releases were found yet for PoppyCat1665/myownworkinglmmsforkingfork.\n\n"
+				   "Current version: PMMS %1\n\nWould you like to open the fork releases page?").arg(LMMS_VERSION),
+				QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+			if (choice == QMessageBox::Yes)
+			{
+				QDesktopServices::openUrl(QUrl(QString::fromLatin1(releasesPageUrl)));
+			}
+			return;
+		}
+
+		if (reply->error() != QNetworkReply::NoError)
+		{
+			QMessageBox::warning(this, tr("Update Check Failed"),
+				tr("Could not check for PMMS updates:\n%1").arg(reply->errorString()));
+			return;
+		}
+
+		const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll());
+		const QJsonObject obj = doc.object();
+		QString latestTag = obj.value(QStringLiteral("tag_name")).toString().trimmed();
+		const QString htmlUrl = obj.value(QStringLiteral("html_url")).toString().trimmed();
+		const QString targetUrl = htmlUrl.isEmpty() ? QString::fromLatin1(releasesPageUrl) : htmlUrl;
+
+		if (latestTag.isEmpty())
+		{
+			QMessageBox::warning(this, tr("Update Check Failed"),
+				tr("Received an unexpected response from GitHub Releases."));
+			return;
+		}
+
+		QString normalizedLatest = latestTag;
+		if (normalizedLatest.startsWith(QLatin1Char('v'), Qt::CaseInsensitive))
+		{
+			normalizedLatest.remove(0, 1);
+		}
+
+		const QString currentVersion = QString::fromLatin1(LMMS_VERSION);
+		const QVersionNumber currentVer = QVersionNumber::fromString(currentVersion);
+		const QVersionNumber latestVer = QVersionNumber::fromString(normalizedLatest);
+
+		const bool isNewer = (!currentVer.isNull() && !latestVer.isNull() && latestVer > currentVer)
+			|| (latestVer == currentVer && normalizedLatest != currentVersion);
+
+		if (isNewer)
+		{
+			const auto choice = QMessageBox::question(this, tr("Update Available"),
+				tr("A newer version of PMMS is available on PoppyCat1665/myownworkinglmmsforkingfork!\n\n"
+				   "Current version: %1\nLatest version: %2\n\nOpen the release page to download it?")
+					.arg(currentVersion, normalizedLatest),
+				QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+			if (choice == QMessageBox::Yes)
+			{
+				QDesktopServices::openUrl(QUrl(targetUrl));
+			}
+		}
+		else
+		{
+			QMessageBox::information(this, tr("Up to Date"),
+				tr("PMMS %1 is up to date with PoppyCat1665/myownworkinglmmsforkingfork (latest release: %2).")
+					.arg(currentVersion, normalizedLatest));
+		}
+	});
 }
 
 

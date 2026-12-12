@@ -59,10 +59,10 @@ STRING(TOUPPER          "${CMAKE_PROJECT_NAME}" PROJECT_NAME_UCASE)
 
 SET(PROJECT_YEAR 2026)
 
-SET(PROJECT_AUTHOR      "LMMS Developers")
-SET(PROJECT_URL         "https://lmms.io")
+SET(PROJECT_AUTHOR      "PMMS / LMMS Developers")
+SET(PROJECT_URL         "https://github.com/PoppyCat1665/myownworkinglmmsforkingfork")
 SET(PROJECT_EMAIL       "lmms-devel@lists.sourceforge.net")
-SET(PROJECT_DESCRIPTION "${PROJECT_NAME_UCASE} - Free music production software")
+SET(PROJECT_DESCRIPTION "PMMS - Pinkish-Purple Music Production Studio")
 SET(PROJECT_COPYRIGHT   "2008-${PROJECT_YEAR} ${PROJECT_AUTHOR}")
 SET(VERSION_MAJOR       "1")
 SET(VERSION_MINOR       "3")
@@ -281,7 +281,7 @@ else()
 	set(STATUS_QT6 "Disabled")
 endif()
 
-find_package(Qt${QT_VERSION_MAJOR} ${LMMS_QT_MIN_VERSION} COMPONENTS Core Gui Widgets Xml Svg REQUIRED)
+find_package(Qt${QT_VERSION_MAJOR} ${LMMS_QT_MIN_VERSION} COMPONENTS Core Gui Widgets Xml Svg Network REQUIRED)
 find_package(Qt${QT_VERSION_MAJOR} COMPONENTS LinguistTools QUIET)
 
 message(STATUS "Using Qt version: ${Qt${QT_VERSION_MAJOR}_VERSION}")
@@ -291,6 +291,7 @@ include_directories(SYSTEM
 	${Qt${QT_VERSION_MAJOR}Gui_INCLUDE_DIRS}
 	${Qt${QT_VERSION_MAJOR}Widgets_INCLUDE_DIRS}
 	${Qt${QT_VERSION_MAJOR}Xml_INCLUDE_DIRS}
+	${Qt${QT_VERSION_MAJOR}Network_INCLUDE_DIRS}
 )
 
 set(QT_LIBRARIES
@@ -299,6 +300,7 @@ set(QT_LIBRARIES
 	Qt${QT_VERSION_MAJOR}::Widgets
 	Qt${QT_VERSION_MAJOR}::Xml
 	Qt${QT_VERSION_MAJOR}::Svg
+	Qt${QT_VERSION_MAJOR}::Network
 )
 
 IF(LMMS_BUILD_LINUX AND WANT_VST AND NOT WANT_QT6)
